@@ -1,0 +1,32 @@
+<!-- pages/game.html -->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>המשחק בפעולה</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+        <header>
+    <div>שחקן: <span id="displayName"></span></div>
+    <div>ניקוד: <span id="score">0</span></div>
+    <div>פסילות: <span id="missesCount">0</span> / 20</div>
+</header>
+<!-- חלונית סיום משחק מעוצבת -->
+<div id="gameOverModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <h2>המשחק נגמר!</h2>
+        <p>שחקן: <span id="finalPlayerName"></span></p>
+        <p>ניקוד סופי: <span id="finalScore"></span></p>
+        <button onclick="window.location.href='../index.html'">חזרה לתפריט</button>
+        <button onclick="window.location.reload()">שחק שוב</button>
+    </div>
+</div>
+   
+    <main id="gameContainer">
+        <div id="basket"></div> <!-- הסל שהשחקן מזיז -->
+    </main>
+    <script type="module" src="../scripts/game.js"></script>
+    <div id="levelMessage"></div>
+</body>
+</html>

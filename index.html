@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>משחק הטיפות - דף הבית</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="container">
+    <div class="content-card">
+        <h1>משחק הטיפות</h1>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="הכנס שם שחקן" required minlength="2">
+            <select id="level">
+                <option value="easy">רמה קלה</option>
+                <option value="hard">רמה קשה</option>
+            </select>
+            <button type="submit">התחל משחק</button>
+        </form>
+        
+        <!-- קישורים מעוצבים ככפתורים -->
+        <div class="links">
+            <a href="pages/instructions.html">הוראות משחק</a>
+            <a href="pages/records.html">טבלת שיאים</a>
+        </div>
+    </div>
+    <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

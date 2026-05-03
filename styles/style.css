@@ -1,0 +1,265 @@
+/* עיצוב כללי */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    background-color: #e3f2fd;
+    overflow: hidden; /* מניעת גלילה בזמן המשחק */
+}
+
+/* דף הבית והטופס */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select, button {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+button {
+    background-color: #18cfec;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+button:hover { background-color: #afe01c; }
+
+/* זירת המשחק - רספונסיבית[cite: 1] */
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 90vh;
+    background: linear-gradient(to bottom, #bbdefb, #e3f2fd);
+}
+
+header {
+    height: 10vh;
+    background: #1976d2;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+/* הסל */
+#basket {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    width: 100px;
+    height: 40px;
+    background: #5d4037;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* הטיפות */
+.drop {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #03a9f4;
+    border-radius: 50% 0 50% 50%;
+    transform: rotate(-45deg);
+}
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* רקע כהה שקוף */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.5s; /* בונוס: אנימציה */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* טבלת שיאים */
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+/* עיצוב קישורים ככפתורים מעוצבים בדף הבית */
+.links {
+    margin-top: 25px;
+    display: flex;
+    gap: 20px;
+}
+
+.links a, .back-link {
+    text-decoration: none;
+    color: #1976d2;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #1976d2;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+}
+
+.links a:hover, .back-link:hover {
+    background-color: #1976d2;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* עיצוב כללי לדפי התוכן (הוראות ושיאים) */
+.content-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* עיצוב טבלת השיאים */
+#recordsTable {
+    width: 100%;
+    margin: 25px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#recordsTable th {
+    background-color: #1976d2;
+    color: white;
+    padding: 15px;
+}
+
+#recordsTable td {
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+#recordsTable tr:last-child td {
+    border-bottom: none;
+}
+/* עיצוב הפצצה - אדומה ומהבהבת */
+.bomb {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #ff4444;
+    border-radius: 50%;
+    border: 3px solid #333;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    animation: bombPulse 0.6s infinite;
+}
+
+/* אנימציית הבהוב לפצצה כדי להזהיר את השחקן */
+@keyframes bombPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); background-color: #000; }
+    100% { transform: scale(1); }
+}
+/* טיפת זהב - נוצצת ומושכת */
+.gold-drop {
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    background-color: #ffd700;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 15px #fff700;
+    animation: shine 0.8s infinite alternate;
+}
+
+@keyframes shine {
+    from { filter: brightness(1); transform: scale(1); }
+    to { filter: brightness(1.5); transform: scale(1.1); }
+}
+/* רקע שלב 2 - שמיים אפורים וסוערים */
+body.level-2-bg {
+    background: linear-gradient(to bottom, #4a4a4a, #2c3e50) !important;
+    transition: background 1.5s ease;
+}
+
+/* הוספת אנימציה קלה של "רעידה" לסל כשהוא קטן (בונוס) */
+.basket-small {
+    width: 70px !important;
+    transition: width 0.5s ease;
+}
+
+/* הודעת מעבר שלב */
+#levelMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: white;
+    text-shadow: 2px 2px 10px black;
+    display: none;
+    z-index: 100;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+th { background: #2196f3; color: white; }
+/* התיקון שגורם לסערה להיראות בתוך זירת המשחק */
+.level-2-bg #gameContainer {
+    background: transparent !important; /* גורם למכולה להיות שקופה כדי שנראה את צבע הסערה של ה-body */
+}
+
+/* פתרון בעיית ה"מסך": כשהסערה מתחילה, הרקע של המכולה הופך לשקוף לחלוטין */
+body.level-2-bg #gameContainer {
+    background: none !important; /* מבטל את הגרדיאנט הכחול לגמרי */
+}
+
+/* שדרוג צבעי הסערה למראה ריאליסטי יותר */
+body.level-2-bg {
+    background: linear-gradient(to bottom, #3d3d3d, #1a1a1a) !important;
+    transition: background 2s ease-in-out;
+}
+
+/* הודעת השלב - הוספת רקע כהה קטן כדי שתהיה קריאה על רקע הסערה */
+#levelMessage {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px 40px;
+    border-radius: 50px;
+    border: 2px solid yellow;
+}
